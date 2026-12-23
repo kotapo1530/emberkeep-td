@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EMBERKEEP">
+  <meta name="theme-color" content="#0b0d17">
+  <title>EMBERKEEP：深淵の灯火 — Dark Fantasy Tower Defense</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/sprites/campfire.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="overlay">
+      <div class="loader-box">
+        <div class="loader-flame">🔥</div>
+        <div class="loader-title">EMBERKEEP</div>
+        <div class="loader-sub">深淵の灯火を灯しています…</div>
+      </div>
+    </div>
+
+    <!-- LOBBY SCREEN -->
+    <section id="lobby-screen" class="screen">
+      <div class="lobby-bg"></div>
+      <div class="lobby-scrim"></div>
+
+      <div class="lobby-content">
+        <header class="lobby-header">
+          <div class="shard-pill">
+            <span>💎</span>
+            <span id="lobby-shards">0</span>
+          </div>
+          <div class="best-pill" id="lobby-best-wave">最高 WAVE 0</div>
+        </header>
+
+        <div class="title-lockup">
+          <div class="title-kicker">UNDERDARK MAZING DEFENSE</div>
+          <h1 class="game-title">EMBERKEEP</h1>
+          <div class="game-subtitle">〜 深淵の灯火 〜</div>
+        </div>
+
+        <div class="lobby-panels">
+          <div class="panel-section">
+            <div class="section-label">守護英雄を選択</div>
+            <div id="hero-select-list" class="hero-grid"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-label">ダンジョンを選択</div>
+            <div id="stage-select-list" class="stage-list"></div>
+          </div>
+        </div>
+
+        <div class="lobby-actions">
+          <button id="btn-open-meta" class="btn-secondary">⚒️ 拠点強化</button>
+          <button id="btn-start-game" class="btn-primary">🔥 出撃する</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen hidden">
+      <!-- Top HUD -->
+      <header class="game-hud">
+        <div class="hud-top-row">
+          <div class="hud-stats">
+            <div class="stat-chip hp-chip">🔥 <span id="hud-hp">20/20</span></div>
+            <div class="stat-chip gold-chip">🪙 <span id="hud-gold">140</span></div>
+            <div class="stat-chip wave-chip" id="hud-wave">WAVE 1/15</div>
+          </div>
+          <div class="hud-controls">
+            <button id="btn-speed" class="icon-btn" title="倍速">1x</button>
+            <button id="btn-pause" class="icon-btn" title="一時停止">⏸</button>
+            <button id="btn-mute" class="icon-btn" title="音声">🔊</button>
+            <button id="btn-home" class="icon-btn" title="拠点へ">⛺</button>
+          </div>
+        </div>
+        <div class="xp-row">
+          <span class="xp-lv" id="hud-level">LV.1</span>
+          <div class="xp-bar-bg">
+            <div id="xp-bar-fill" class="xp-bar-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Boss HP Bar -->
+      <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+        <div class="boss-bar-label">☠️ <span id="boss-bar-name">BOSS</span></div>
+        <div class="boss-bar-bg">
+          <div id="boss-bar-fill" class="boss-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Wave Announcement Banner -->
+      <div id="wave-banner" class="wave-banner hidden">
+        <div id="banner-title" class="banner-title">WAVE 1</div>
+        <div id="banner-sub" class="banner-sub">深淵の群れが迫る…</div>
+      </div>
+
+      <!-- Main Battle Canvas -->
+      <main id="canvas-wrap" class="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Floating Quick Actions over Canvas -->
+        <button id="btn-next-wave" class="float-wave-btn hidden">⚔️ 次ウェーブ開始</button>
+        <button id="btn-hero-skill" class="float-skill-btn">✦ 紅蓮の審判</button>
+
+        <!-- Tower Inspector Floating Bar -->
+        <div id="tower-inspector" class="tower-inspector hidden">
+          <img id="insp-img" class="insp-img" src="" alt="">
+          <div class="insp-info">
+            <div id="insp-name" class="insp-name">連射バリスタ Lv.1</div>
+            <div id="insp-stats" class="insp-stats">攻撃 24 ・ 速度 1.4/s</div>
+          </div>
+          <div class="insp-btns">
+            <button id="insp-upgrade-btn" class="insp-btn upg">強化</button>
+            <button id="insp-sell-btn" class="insp-btn sell">撤去</button>
+            <button id="insp-close-btn" class="insp-btn close">✕</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Tower Deck -->
+      <footer class="bottom-dock">
+        <div id="tower-deck" class="tower-deck"></div>
+      </footer>
+    </section>
+
+    <!-- ROGUELIKE 3-CARD DRAFT MODAL -->
+    <div id="draft-modal" class="modal hidden">
+      <div class="modal-card draft-box">
+        <div class="draft-header">
+          <div class="draft-kicker">LEVEL UP RELIC</div>
+          <h2 class="draft-title">深淵の祝福を選択</h2>
+        </div>
+        <div id="draft-cards" class="draft-cards"></div>
+        <button id="draft-reroll-btn" class="btn-reroll">🎲 引き直す (25G)</button>
+      </div>
+    </div>
+
+    <!-- META UPGRADES MODAL -->
+    <div id="meta-modal" class="modal hidden">
+      <div class="modal-card meta-box">
+        <div class="modal-top">
+          <h2>⚒️ 拠点の永続強化</h2>
+          <div class="shard-pill">💎 <span id="meta-shards-val">0</span></div>
+        </div>
+        <div id="meta-upgrade-list" class="meta-list"></div>
+        <button id="btn-close-meta" class="btn-secondary full-w">閉じる</button>
+      </div>
+    </div>
+
+    <!-- RESULT MODAL -->
+    <div id="result-modal" class="modal hidden">
+      <div class="modal-card result-box">
+        <h2 id="result-title" class="result-title">VICTORY!</h2>
+        <div id="result-stats" class="result-stats"></div>
+        <div class="result-actions">
+          <button id="btn-endless" class="btn-primary hidden">∞ エンドレスへ挑む</button>
+          <button id="btn-retry" class="btn-primary">🔥 もう一度挑む</button>
+          <button id="btn-result-lobby" class="btn-secondary">⛺ 拠点へ戻る</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
